@@ -1,3 +1,7 @@
+---
+editor: visual
+---
+
 # The Tidyverse, Sociology 412/512
 
 This repository will be used to complete thre lab assignments associated with the Tidyverse section of the [Practical Data Analysis in Sociology using R](https://practical-data-analysis-r.netlify.app/). You can follow the instructions below to get started.
