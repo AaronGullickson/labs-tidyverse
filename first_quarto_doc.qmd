@@ -1,10 +1,15 @@
 ---
 title: "First Quarto Document"
-author: Your Name Here
+author: 
+  - Aaron Gullickson
+  - Bob Understudy
 format:
-  html: 
+  html:
     self-contained: true
     theme: journal
+  pdf:
+    mainfont: Papyrus
+    sansfont: Papyrus
 execute:
   echo: false
   warning: false
@@ -15,12 +20,73 @@ execute:
 #| include: false
 
 library(tidyverse)
+load("data/politics.RData")
+```
+
+```{r}
+#| label: set-colors
+
+colors_prez <- c("Clinton" = "navy", 
+                 "Trump" = "red", 
+                 "Other" = "darkgreen", 
+                 "No Vote" = "grey")
 ```
 
 ## Introduction
 
 
 ## Analysis 
+
+This is a paragraph.
+
+```{r}
+#| label: fig-president-relig-faceting
+#| fig-cap: Barplot of 2016 presidential vote choice by religious affiliation, using faceting
+
+politics |>
+  ggplot(aes(x = president, y = after_stat(prop), group = 1))+
+  geom_bar()+
+  facet_wrap(~relig)
+```
+
+This is another paragraph.
+
+```{r}
+#| label: fig-president-relig-fill-dodging
+#| fig-cap: Barplot of 2016 presidential vote choice by religious affiliation, using fill-dodging
+
+politics |>
+  ggplot(aes(x = president, y = after_stat(prop), group = relig,
+             fill = relig))+
+  geom_bar(position = "dodge")
+```
+
+```{r}
+#| label: fig-president-relig-fill-stacking
+#| fig-cap: Barplot of 2016 presidential vote choice by religious affiliation, using fill-stacking
+
+politics |>
+  ggplot(aes(x = relig, fill = president))+
+  geom_bar(position = "fill")+
+  scale_fill_manual(values = colors_prez)+
+  coord_flip()
+```
+
+```{r}
+#| label: calc-conditional-distributions
+
+politics |>
+  #group_by(president, relig) |>
+  #summarize(n = n()) |>
+  #ungroup()
+  count(president, relig) |>
+  group_by(relig) |>
+  mutate(prop = n/sum(n)) |>
+  #summarize(sum(prop)) |>
+  ungroup()
+
+#table(politics$president, politics$relig)
+```
 
 
 ## Conclusions
